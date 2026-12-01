@@ -24,18 +24,21 @@ jobs:
 
       - name: Start SUT
         run: |
-          # Запускаем интернет-банк с флагом тестового режима
+          # Запускаем SUT (интернет-банк) с флагом тестового режима в фоне
           java -jar artifacts/app-ibank.jar -P:profile=test &
           
           # Ждем, пока сервис поднимется (максимум 30 секунд)
+          echo "Waiting for SUT to start..."
           for i in {1..30}; do
             if curl -s http://localhost:9999/ > /dev/null; then
               echo "SUT is up!"
               break
             fi
-            echo "Waiting for SUT... ($i)"
+            echo "Waiting for SUT... ($i/30)"
             sleep 1
           done
 
       - name: Build and Test with Gradle
+        # -Dselenide.headless=true запускает Chrome без окна
+        # --info показывает подробный лог, если что-то упадет
         run: ./gradlew clean test -Dselenide.headless=true --info
