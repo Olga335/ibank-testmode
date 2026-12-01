@@ -1,0 +1,21 @@
+# Папки сборки Gradle и IntelliJ IDEA
+.gradle/
+build/
+out/
+.idea/
+*.iml
+
+# Файлы операционной системы
+.DS_Store
+Thumbs.db
+
+# Логи и временные файлы
+*.log
+*.tmp
+
+# Файлы SUT (jar-архивы не коммитим в Git, они слишком большие)
+artifacts/*.jar
+
+# Файлы Allure (отчеты не нужно хранить в репозитории)
+allure-results/
+allure-report/
